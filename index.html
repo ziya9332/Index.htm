@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDP YOUTHS MOBILIZATION GOMBI LG | Dynamic Portal</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom Font and Color Palette */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0fdf4; /* Very light green background */
+        }
+        /* Define Brand Colors for easy reuse */
+        .color-pdp-green { color: #166534; }
+        .bg-pdp-green { background-color: #166534; }
+        .color-pdp-red { color: #dc2626; }
+        .bg-pdp-red { background-color: #dc2626; }
+        .border-pdp-red { border-color: #dc2626; }
+        
+        /* Custom Class for smooth hover on buttons */
+        .btn-hover-effect {
+            transition: all 0.3s ease;
+        }
+        .btn-hover-effect:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.4);
+        }
+
+        /* Ensure smooth scrolling for navigation links */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Style for content URLs (images/videos) */
+        .media-container {
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            position: relative;
+            overflow: hidden;
+            border-radius: 0.75rem;
+        }
+        .media-container img, .media-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body class="text-gray-900">
+
+    <!-- Loading & User Status Bar -->
+    <div id="status-bar" class="bg-blue-100 text-blue-800 p-2 text-center text-sm sticky top-0 z-50 transition-all duration-300">
+        <span id="loading-message">Initializing app...</span>
+        <span id="user-id-display" class="hidden"> | User ID: <span class="font-mono text-xs break-all" id="user-id"></span></span>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="bg-white shadow-lg sticky top-8 md:top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo/Title -->
+                <div class="flex-shrink-0">
+                    <a href="#" class="text-2xl font-black color-pdp-green">
+                        PDP YOUTH<span class="color-pdp-red">S</span>
+                    </a>
+                </div>
+                <!-- Desktop Links -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="text-gray-600 hover:color-pdp-red transition duration-150 font-medium">About</a>
+                    <a href="#news" class="text-gray-600 hover:color-pdp-red transition duration-150 font-medium">News & Media</a>
+                    <a href="#contact" class="text-gray-600 hover:color-pdp-red transition duration-150 font-medium">Contact Us</a>
+                    <a href="#manage" class="text-gray-600 hover:color-pdp-green transition duration-150 font-medium">Content Manager</a>
+                </div>
+                <!-- Mobile Menu Button (Hamburger) -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-600 hover:text-gray-900 focus:outline-none p-2 rounded-lg hover:bg-gray-100">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-xl">
+            <a href="#about" class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100">About</a>
+            <a href="#news" class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100">News & Media</a>
+            <a href="#contact" class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100">Contact Us</a>
+            <a href="#manage" class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100">Content Manager</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-pdp-green text-white py-16 md:py-24 text-center shadow-inner-xl">
+        <div class="max-w-4xl mx-auto px-4">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-4 leading-tight">
+                PDP YOUTHS <span class="bg-white text-pdp-green px-2 rounded-lg inline-block my-1">MOBILIZATION</span> GOMBI LG
+            </h1>
+            <p class="text-xl sm:text-2xl font-medium mb-8">
+                **UNITED WE RISE, UNITED WE THRIVE**
+            </p>
+            <!-- Organization Logo (Image generated from previous step) -->
+            <img src="http://googleusercontent.com/generated_image_content/0" alt="PDP Youths Mobilization Gombi LG Logo" class="w-32 h-32 md:w-40 md:h-40 mx-auto rounded-full p-2 bg-white shadow-2xl mb-8 border-4 border-pdp-red">
+            <a href="#news" class="inline-block bg-pdp-red text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-red-700 btn-hover-effect text-lg">
+                View Latest Updates
+            </a>
+        </div>
+    </header>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-16 md:py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold color-pdp-green mb-4 border-b-2 border-pdp-red inline-block pb-1">Who We Are & Our Mission</h2>
+            <p class="text-lg text-gray-700 max-w-3xl mx-auto mb-10">
+                We are the dynamic and dedicated youth wing of the Peoples Democratic Party (PDP) in Gombi Local Government. Our mission is to foster unity, empower young leaders, and actively mobilize support to ensure political and socio-economic progress in our community.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-6 bg-pdp-green text-white rounded-xl shadow-xl hover:shadow-2xl transition duration-300">
+                    <h3 class="text-xl font-bold mb-3">Mobilization</h3>
+                    <p class="text-sm">Driving widespread participation and awareness among Gombi's youth to engage in the democratic process and party activities.</p>
+                </div>
+                <div class="p-6 bg-pdp-red text-white rounded-xl shadow-xl hover:shadow-2xl transition duration-300">
+                    <h3 class="text-xl font-bold mb-3">Empowerment</h3>
+                    <p class="text-sm">Creating platforms for skill acquisition, political education, and mentorship to build the next generation of leadership.</p>
+                </div>
+                <div class="p-6 bg-pdp-green text-white rounded-xl shadow-xl hover:shadow-2xl transition duration-300">
+                    <h3 class="text-xl font-bold mb-3">Unity</h3>
+                    <p class="text-sm">Fostering a sense of cohesion and purpose, ensuring that all youth voices within Gombi LG are heard and valued.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News & Media Section (Dynamic Content) -->
+    <section id="news" class="py-16 md:py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold color-pdp-red mb-4 border-b-2 border-pdp-green inline-block pb-1">Latest News & Media</h2>
+                <p class="text-lg text-gray-700">Stay updated with our activities and announcements in Gombi LG.</p>
+            </div>
+            
+            <div id="news-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <p id="news-loading" class="text-center text-gray-500 md:col-span-2 lg:col-span-3">Loading latest news...</p>
+                <!-- News articles will be injected here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section id="contact" class="py-16 md:py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold color-pdp-green mb-4 border-b-2 border-pdp-red inline-block pb-1">Get in Touch</h2>
+                <p class="text-lg text-gray-700">We value your feedback and contributions. Send us a message directly!</p>
+            </div>
+            
+            <div class="bg-gray-50 p-6 md:p-8 rounded-xl shadow-2xl border-t-4 border-pdp-red">
+                <form id="contact-form" class="space-y-4">
+                    <div>
+                        <label for="contact-name" class="block text-sm font-medium text-gray-700">Name</label>
+                        <input type="text" id="contact-name" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-pdp-green focus:border-pdp-green transition duration-150">
+                    </div>
+                    <div>
+                        <label for="contact-email" class="block text-sm font-medium text-gray-700">Email</label>
+                        <input type="email" id="contact-email" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-pdp-green focus:border-pdp-green transition duration-150">
+                    </div>
+                    <div>
+                        <label for="contact-subject" class="block text-sm font-medium text-gray-700">Subject</label>
+                        <input type="text" id="contact-subject" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-pdp-green focus:border-pdp-green transition duration-150">
+                    </div>
+                    <div>
+                        <label for="contact-message" class="block text-sm font-medium text-gray-700">Message</label>
+                        <textarea id="contact-message" rows="4" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-pdp-green focus:border-pdp-green transition duration-150"></textarea>
+                    </div>
+                    <button type="submit" id="contact-submit-button" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-lg text-base font-medium text-white bg-pdp-red hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pdp-red transition duration-150 disabled:bg-red-400">
+                        Send Message
+                    </button>
+                    <p id="contact-form-message" class="text-sm text-center hidden"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Manager Section (Admin/Upload Feature) -->
+    <section id="manage" class="py-16 md:py-20 bg-pdp-green text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4 border-b-2 border-white inline-block pb-1">Content Manager</h2>
+                <p class="text-lg">
+                    Upload New News Articles or Media. (Your User ID: <span class="font-mono text-base break-all" id="admin-user-id">Loading...</span>)
+                </p>
+            </div>
+            
+            <div class="bg-white p-6 md:p-8 rounded-xl shadow-2xl text-gray-900 border-t-4 border-pdp-red">
+                <form id="news-upload-form" class="space-y-4">
+                    <div>
+                        <label for="news-title" class="block text-sm font-medium text-gray-700">Article Title</label>
+                        <input type="text" id="news-title" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-pdp-red focus:border-pdp-red transition duration-150">
+                    </div>
+                    <div>
+                        <label for="news-media-url" class="block text-sm font-medium text-gray-700">Image/Video Link (URL)</label>
+                        <input type="url" id="news-media-url" placeholder="Paste link to image (.jpg, .png) or YouTube video" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-pdp-red focus:border-pdp-red transition duration-150">
+                        <p class="text-xs text-gray-500 mt-1">Use full image URL or a YouTube embed link. Direct file uploads are complex and not supported in this simple version.</p>
+                    </div>
+                    <div>
+                        <label for="news-content" class="block text-sm font-medium text-gray-700">Article Content</label>
+                        <textarea id="news-content" rows="6" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-pdp-red focus:border-pdp-red transition duration-150"></textarea>
+                    </div>
+                    <button type="submit" id="news-submit-button" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-lg text-base font-medium text-white bg-pdp-green hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pdp-green transition duration-150 disabled:bg-green-400">
+                        Publish Article
+                    </button>
+                    <p id="news-form-message" class="text-sm text-center hidden"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-pdp-green text-white py-6">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm md:flex md:justify-between md:items-center">
+            <p>&copy; 2024 PDP YOUTHS MOBILIZATION GOMBI LG. All Rights Reserved.</p>
+            <p class="mt-2 md:mt-0 font-semibold text-base">"UNITED WE RISE, UNITED WE THRIVE"</p>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK Setup and Application Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged, setPersistence, browserSessionPersistence } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, addDoc, onSnapshot, collection, query, serverTimestamp, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Set Firestore logging to Debug for better visibility
+        setLogLevel('debug');
+
+        // IMPORTANT: Global variables provided by the environment
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : { /* Mock config */ };
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let app;
+        let db;
+        let auth;
+        let currentUserId = null;
+
+        // --- DOM Elements ---
+        const statusBar = document.getElementById('status-bar');
+        const loadingMessage = document.getElementById('loading-message');
+        const userIdDisplay = document.getElementById('user-id-display');
+        const userIdSpan = document.getElementById('user-id');
+        const adminUserIdSpan = document.getElementById('admin-user-id');
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        // Contact Form Elements
+        const contactForm = document.getElementById('contact-form');
+        const contactSubmitButton = document.getElementById('contact-submit-button');
+        const contactFormMessage = document.getElementById('contact-form-message');
+
+        // News Upload Elements
+        const newsUploadForm = document.getElementById('news-upload-form');
+        const newsSubmitButton = document.getElementById('news-submit-button');
+        const newsFormMessage = document.getElementById('news-form-message');
+        const newsContainer = document.getElementById('news-container');
+        const newsLoading = document.getElementById('news-loading');
+        
+        // --- Utility Functions ---
+
+        /**
+         * Displays a temporary message above the form.
+         * @param {HTMLElement} element The message element (e.g., contactFormMessage)
+         * @param {string} message The message text
+         * @param {string} type 'success' or 'error'
+         */
+        function showFormMessage(element, message, type) {
+            element.textContent = message;
+            element.className = 'text-sm text-center mt-2';
+            element.classList.add(type === 'success' ? 'text-green-600' : 'text-red-600');
+            element.classList.remove('hidden');
+
+            setTimeout(() => {
+                element.classList.add('hidden');
+            }, 5000);
+        }
+        
+        /**
+         * Renders the media component based on the URL type (Image or YouTube Embed).
+         * @param {string} url 
+         * @returns {string} HTML string
+         */
+        function renderMedia(url) {
+            if (!url) return '';
+            
+            // Check for common image extensions
+            const isImage = /\.(jpeg|jpg|png|gif)$/i.test(url.split('?')[0]);
+            
+            // Check for YouTube embed URL
+            let youtubeMatch = url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=))([\w-]{11})(?:\S+)?/i);
+            
+            if (isImage) {
+                return `
+                    <div class="media-container mb-4">
+                        <img src="${url}" alt="News Media" loading="lazy" class="rounded-lg">
+                    </div>
+                `;
+            } else if (youtubeMatch) {
+                const videoId = youtubeMatch[1];
+                return `
+                    <div class="media-container mb-4 shadow-lg">
+                        <iframe 
+                            src="https://www.youtube.com/embed/${videoId}?autoplay=0&rel=0" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen 
+                            class="rounded-lg">
+                        </iframe>
+                    </div>
+                `;
+            } else {
+                return `
+                    <p class="text-sm text-gray-500 mb-2">Media Link: <a href="${url}" target="_blank" class="underline hover:text-pdp-red break-all">${url}</a></p>
+                `;
+            }
+        }
+
+        /**
+         * Formats a news article object into an HTML card element.
+         * @param {Object} article 
+         * @returns {string} HTML string
+         */
+        function createNewsCard(article) {
+            const timestamp = article.timestamp?.toDate ? article.timestamp.toDate().toLocaleString() : 'N/A';
+            const authorText = `Posted by: ${article.userId.substring(0, 8)}...`;
+
+            return `
+                <div class="bg-white p-5 rounded-xl shadow-lg border-t-4 border-pdp-green hover:shadow-xl transition duration-300">
+                    ${renderMedia(article.mediaUrl)}
+                    <h3 class="text-xl font-bold color-pdp-red mb-2">${article.title}</h3>
+                    <p class="text-gray-700 mb-4 text-sm">${article.content}</p>
+                    <div class="flex justify-between items-center text-xs text-gray-400 italic">
+                        <span>${authorText}</span>
+                        <span>${timestamp}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- Firebase Core Logic ---
+
+        /**
+         * Initializes Firebase and authenticates the user.
+         */
+        async function initializeAndAuthenticate() {
+            try {
+                app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+                
+                await setPersistence(auth, browserSessionPersistence);
+                
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        currentUserId = user.uid;
+                        userIdSpan.textContent = user.uid;
+                        adminUserIdSpan.textContent = user.uid;
+                        
+                        // Update status bar
+                        loadingMessage.textContent = 'Ready to go!';
+                        statusBar.classList.remove('bg-blue-100', 'text-blue-800');
+                        statusBar.classList.add('bg-pdp-green', 'text-white');
+                        userIdDisplay.classList.remove('hidden');
+
+                        // Start database listeners
+                        listenForNewsArticles();
+                    } else {
+                        loadingMessage.textContent = 'Authentication failed. Functionality limited.';
+                        statusBar.classList.remove('bg-blue-100');
+                        statusBar.classList.add('bg-red-100', 'text-red-800');
+                    }
+                });
+
+            } catch (error) {
+                console.error("Firebase Initialization or Authentication Error:", error);
+                loadingMessage.textContent = `Error: ${error.message}. Check console for details.`;
+                statusBar.classList.add('bg-red-100', 'text-red-800');
+            }
+        }
+
+        // --- News Management (Read) ---
+
+        /**
+         * Sets up the real-time listener for the news articles collection.
+         */
+        function listenForNewsArticles() {
+            if (!db) return;
+
+            const collectionPath = `artifacts/${appId}/public/data/news_articles`;
+            const newsRef = collection(db, collectionPath);
+            
+            const q = query(newsRef);
+
+            onSnapshot(q, (snapshot) => {
+                const articles = [];
+                snapshot.forEach((doc) => {
+                    articles.push({ id: doc.id, ...doc.data() });
+                });
+
+                // Sort submissions by timestamp in descending order (newest first)
+                articles.sort((a, b) => {
+                    const timeA = a.timestamp?.toMillis() || 0;
+                    const timeB = b.timestamp?.toMillis() || 0;
+                    return timeB - timeA;
+                });
+
+                // Update the UI
+                renderNewsArticles(articles);
+
+            }, (error) => {
+                console.error("Error listening to news articles: ", error);
+                newsContainer.innerHTML = `<p class="text-red-500 text-center col-span-full">Failed to load news: ${error.message}</p>`;
+            });
+        }
+
+        /**
+         * Renders the list of news articles in the UI.
+         * @param {Array<Object>} articles 
+         */
+        function renderNewsArticles(articles) {
+            newsContainer.innerHTML = '';
+            if (articles.length === 0) {
+                newsContainer.innerHTML = '<p class="text-center text-gray-500 col-span-full">No news or media uploaded yet. Check back soon!</p>';
+            } else {
+                const html = articles.map(createNewsCard).join('');
+                newsContainer.innerHTML = html;
+            }
+        }
+
+        // --- Event Handlers (Write) ---
+
+        // 1. Contact Form Submission
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!db || !currentUserId) {
+                showFormMessage(contactFormMessage, "Database not ready. Please wait.", 'error');
+                return;
+            }
+
+            const name = document.getElementById('contact-name').value.trim();
+            const email = document.getElementById('contact-email').value.trim();
+            const subject = document.getElementById('contact-subject').value.trim();
+            const message = document.getElementById('contact-message').value.trim();
+
+            contactSubmitButton.disabled = true;
+            contactSubmitButton.textContent = 'Sending...';
+
+            const collectionPath = `artifacts/${appId}/public/data/contact_messages`;
+
+            try {
+                const newMessage = {
+                    name: name,
+                    email: email,
+                    subject: subject,
+                    message: message,
+                    userId: currentUserId,
+                    timestamp: serverTimestamp()
+                };
+
+                await addDoc(collection(db, collectionPath), newMessage);
+                showFormMessage(contactFormMessage, "Message sent successfully! We will get back to you soon.", 'success');
+                contactForm.reset();
+            } catch (error) {
+                console.error("Error sending message: ", error);
+                showFormMessage(contactFormMessage, `Error: ${error.message}`, 'error');
+            } finally {
+                contactSubmitButton.disabled = false;
+                contactSubmitButton.textContent = 'Send Message';
+            }
+        });
+
+
+        // 2. News Upload Form Submission
+        newsUploadForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!db || !currentUserId) {
+                showFormMessage(newsFormMessage, "Database not ready. Please wait.", 'error');
+                return;
+            }
+
+            const title = document.getElementById('news-title').value.trim();
+            const mediaUrl = document.getElementById('news-media-url').value.trim();
+            const content = document.getElementById('news-content').value.trim();
+
+            newsSubmitButton.disabled = true;
+            newsSubmitButton.textContent = 'Publishing...';
+
+            const collectionPath = `artifacts/${appId}/public/data/news_articles`;
+
+            try {
+                const newArticle = {
+                    title: title,
+                    mediaUrl: mediaUrl,
+                    content: content,
+                    userId: currentUserId,
+                    timestamp: serverTimestamp()
+                };
+
+                await addDoc(collection(db, collectionPath), newArticle);
+                showFormMessage(newsFormMessage, "Article published successfully! Check the News section.", 'success');
+                newsUploadForm.reset();
+
+            } catch (error) {
+                console.error("Error publishing article: ", error);
+                showFormMessage(newsFormMessage, `Error publishing: ${error.message}`, 'error');
+            } finally {
+                newsSubmitButton.disabled = false;
+                newsSubmitButton.textContent = 'Publish Article';
+            }
+        });
+        
+        // --- Mobile Menu Toggle ---
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+
+        // --- Application Start ---
+        window.onload = initializeAndAuthenticate;
+
+    </script>
+</body>
+</html>
